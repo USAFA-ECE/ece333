@@ -116,6 +116,6 @@ Use AI as a support, not a shortcut:
 
 ## 🧠 Final Words
 
-AI will be part of your future as an engineer. Learning to use it **ethically, responsibly, and appropratly** start here. In this course, it means AI may support your understanding - but **thie thinking, coding, debugging, and writing must be yours.**
+AI will be part of your future as an engineer. Learning to use it **ethically, responsibly, and appropriately** starts here. In this course, it means AI may support your understanding - but **thie thinking, coding, debugging, and writing must be yours.**
 
 Let’s use technology wisely - with integrity, curiosity, and responsibility.
