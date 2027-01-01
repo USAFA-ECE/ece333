@@ -1,12 +1,13 @@
 
+
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="./" >
+<html lang="en" data-content_root="" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
     <title>Impulse Response and Convolution &#8212; My sample book</title>
   
@@ -16,85 +17,89 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
-  <!--
-    this give us a css class that will be invisible only if js is disabled
-  -->
-  <noscript>
-    <style>
-      .pst-js-only { display: none !important; }
-
-    </style>
-  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
-    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=e6dbc851" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
-    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
-    <script src="_static/doctools.js?v=9a2dae69"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="_static/copybutton.js?v=f281be69"></script>
-    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script src="_static/togglebutton.js"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'impulse';</script>
-    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="prev" title="Demodulation" href="Assignments/project2.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="" />
-  
-    
-    <script src="_static/searchtools.js"></script>
-    <script src="_static/language_data.js"></script>
-    <script src="searchindex.js"></script>
-  
   </head>
-  <body data-default-mode="">
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
-
   
   <div id="pst-scroll-pixel-helper"></div>
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
   
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
   
-  
-  <dialog id="pst-search-dialog">
-    
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
 <form class="bd-search d-flex align-items-center"
       action="search.html"
       method="get">
@@ -102,6 +107,7 @@
   <input type="search"
          class="form-control"
          name="q"
+         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -109,59 +115,15 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form>
-  </dialog>
+</form></div>
+  </div>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
 
   
-    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
-<div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
-    <span class="fa-solid fa-bars"></span>
-  </button>
-  
-  
-  <div class="col-lg-9 navbar-header-items">
-    
-    
-    <div class="navbar-header-items__end">
-      
-        <div class="navbar-item navbar-persistent--container">
-          
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-        </div>
-      
-      
-    </div>
-    
-  </div>
-  
-  
-    <div class="navbar-persistent--mobile">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button>
-    </div>
-  
-
-  
-    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
-      <span class="fa-solid fa-outdent"></span>
-    </button>
-  
-</div>
-
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
     </header>
   
 
@@ -170,8 +132,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -201,18 +162,11 @@
     
     
     <img src="_static/ece333.png" class="logo__image only-light" alt="My sample book - Home"/>
-    <img src="_static/ece333.png" class="logo__image only-dark pst-js-only" alt="My sample book - Home"/>
+    <script>document.write(`<img src="_static/ece333.png" class="logo__image only-dark" alt="My sample book - Home"/>`);</script>
   
   
 </a></div>
-        <div class="sidebar-primary-item">
-
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button></div>
-        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
@@ -245,14 +199,9 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
-      <div class="sidebar-primary-item">
-<div id="ethical-ad-placement"
-      class="flat"
-      data-ea-publisher="readthedocs"
-      data-ea-type="readthedocs-sidebar"
-      data-ea-manual="true">
-</div></div>
   </div>
+  
+  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -271,9 +220,9 @@
   
     <div class="header-article-items__start">
       
-        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
   <span class="fa-solid fa-bars"></span>
-</button></div>
+</label></div>
       
     </div>
   
@@ -382,7 +331,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  class="btn btn-sm btn-fullscreen-button"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -396,19 +345,27 @@
 
 
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button>
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
 
 
-<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-</button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
-</button>
+</label>
 </div></div>
       
     </div>
@@ -428,7 +385,7 @@
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="pst-show_toc_level nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-impulse-response-is-fundamental">1. Why the Impulse Response Is Fundamental</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discrete-time-impulse-response">2. Discrete-Time Impulse Response</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-unit-impulse-kronecker-delta">2.1 The Unit Impulse (Kronecker Delta)</a></li>
@@ -464,12 +421,12 @@
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="impulse-response-and-convolution">
-<h1>Impulse Response and Convolution<a class="headerlink" href="#impulse-response-and-convolution" title="Link to this heading">#</a></h1>
+<h1>Impulse Response and Convolution<a class="headerlink" href="#impulse-response-and-convolution" title="Permalink to this heading">#</a></h1>
 <p>This reading develops one of the most important ideas in signals and systems: <strong>the impulse response</strong>. The impulse response provides a complete description of a <strong>linear time-invariant (LTI)</strong> system. Once it is known, the system’s response to <em>any</em> input can be determined using <strong>convolution</strong>.</p>
 <p>The goal here is not only to present the formulas, but to build strong intuition for <em>why</em> convolution arises naturally from linearity and time invariance.</p>
 <hr class="docutils" />
 <section id="why-the-impulse-response-is-fundamental">
-<h2>1. Why the Impulse Response Is Fundamental<a class="headerlink" href="#why-the-impulse-response-is-fundamental" title="Link to this heading">#</a></h2>
+<h2>1. Why the Impulse Response Is Fundamental<a class="headerlink" href="#why-the-impulse-response-is-fundamental" title="Permalink to this heading">#</a></h2>
 <p>In many engineering systems - electrical circuits, mechanical systems, control systems, and signal processing algorithms — we are interested in understanding how a output signal depends on an input signal. For example, we may want to predict how the voltage across a circuit responds to an applied current, how the position of a mechanical structure responds to a force, or how a digital filter modifies an incoming sequence of samples.</p>
 <p>For a general system, the relationship between input and output can be extremely complicated. It may depend on nonlinear effects, memory, or changes in system parameters over time. However, for <strong>linear time-invariant (LTI)</strong> systems, there is a remarkable and powerful simplification:</p>
 <div class="admonition important">
@@ -488,18 +445,17 @@
 </section>
 <hr class="docutils" />
 <section id="discrete-time-impulse-response">
-<h2>2. Discrete-Time Impulse Response<a class="headerlink" href="#discrete-time-impulse-response" title="Link to this heading">#</a></h2>
+<h2>2. Discrete-Time Impulse Response<a class="headerlink" href="#discrete-time-impulse-response" title="Permalink to this heading">#</a></h2>
 <p>We begin with discrete-time systems, since impulses and summations are easier to visualize and manipulate mathematically. The ideas developed here will later extend naturally to continuous time systems.</p>
 <figure class="align-center" id="fig-lti-system">
-<a class="reference internal image-reference" href="_images/LTI_System.png"><img alt="_images/LTI_System.png" src="_images/LTI_System.png" style="width: 580px;" />
-</a>
+<a class="reference internal image-reference" href="_images/LTI_System.png"><img alt="_images/LTI_System.png" src="_images/LTI_System.png" style="width: 580px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 5 </span><span class="caption-text">Block diagram of a discrete-time LTI system showing input <span class="math notranslate nohighlight">\(x(k)\)</span>, output <span class="math notranslate nohighlight">\(y(k)\)</span>, impulse input <span class="math notranslate nohighlight">\(\delta(k)\)</span>, and impulse response <span class="math notranslate nohighlight">\(h(k)\)</span>.</span><a class="headerlink" href="#fig-lti-system" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 5 </span><span class="caption-text">Block diagram of a discrete-time LTI system showing input <span class="math notranslate nohighlight">\(x(k)\)</span>, output <span class="math notranslate nohighlight">\(y(k)\)</span>, impulse input <span class="math notranslate nohighlight">\(\delta(k)\)</span>, and impulse response <span class="math notranslate nohighlight">\(h(k)\)</span>.</span><a class="headerlink" href="#fig-lti-system" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p><a class="reference internal" href="#fig-lti-system"><span class="std std-numref">Fig. 5</span></a> illustrates the basic input–output relationship of a discrete-time LTI system. It emphasizes that the impulse response <span class="math notranslate nohighlight">\(h(k)\)</span> is defined as the system output when the input is the unit impulse <span class="math notranslate nohighlight">\(\delta(k)\)</span>. This definition forms the foundation for all later analysis.</p>
 <section id="the-unit-impulse-kronecker-delta">
-<h3>2.1 The Unit Impulse (Kronecker Delta)<a class="headerlink" href="#the-unit-impulse-kronecker-delta" title="Link to this heading">#</a></h3>
+<h3>2.1 The Unit Impulse (Kronecker Delta)<a class="headerlink" href="#the-unit-impulse-kronecker-delta" title="Permalink to this heading">#</a></h3>
 <p>The <strong>unit impulse</strong>, also called the <strong>Kronecker delta</strong>, is defined as</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
@@ -519,7 +475,7 @@
 </section>
 <hr class="docutils" />
 <section id="time-invariance-shifting-the-impulse">
-<h3>2.2 Time Invariance: Shifting the Impulse<a class="headerlink" href="#time-invariance-shifting-the-impulse" title="Link to this heading">#</a></h3>
+<h3>2.2 Time Invariance: Shifting the Impulse<a class="headerlink" href="#time-invariance-shifting-the-impulse" title="Permalink to this heading">#</a></h3>
 <p>A system is <strong>time-invariant</strong> if delaying the input by some amount produces an identical delay in the output. Mathematically, if</p>
 <div class="math notranslate nohighlight">
 \[
@@ -532,17 +488,16 @@
 \]</div>
 <p>This property ensures that the system’s behavior does not depend on <em>when</em> the input is applied, but only on the relative timing between inputs. Time invariance allows us to predict system behavior at all times using a single impulse response.</p>
 <figure class="align-center" id="fig-delayed-impulse-response">
-<a class="reference internal image-reference" href="_images/DelayedImpulseResponse.png"><img alt="_images/DelayedImpulseResponse.png" src="_images/DelayedImpulseResponse.png" style="width: 520px;" />
-</a>
+<a class="reference internal image-reference" href="_images/DelayedImpulseResponse.png"><img alt="_images/DelayedImpulseResponse.png" src="_images/DelayedImpulseResponse.png" style="width: 520px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 6 </span><span class="caption-text">Illustration showing that a delayed impulse input <span class="math notranslate nohighlight">\(\delta(k−n)\)</span> produces a delayed output <span class="math notranslate nohighlight">\(h(k−n)\)</span>.</span><a class="headerlink" href="#fig-delayed-impulse-response" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 6 </span><span class="caption-text">Illustration showing that a delayed impulse input <span class="math notranslate nohighlight">\(\delta(k−n)\)</span> produces a delayed output <span class="math notranslate nohighlight">\(h(k−n)\)</span>.</span><a class="headerlink" href="#fig-delayed-impulse-response" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p><a class="reference internal" href="#fig-delayed-impulse-response"><span class="std std-numref">Fig. 6</span></a> demonstrates the time-invariance property visually. When the impulse input is shifted (or delayed) in time, the output shifts (or delays) by exactly the same amount.</p>
 </section>
 <hr class="docutils" />
 <section id="linearity-scaling-the-impulse">
-<h3>2.3 Linearity: Scaling the Impulse<a class="headerlink" href="#linearity-scaling-the-impulse" title="Link to this heading">#</a></h3>
+<h3>2.3 Linearity: Scaling the Impulse<a class="headerlink" href="#linearity-scaling-the-impulse" title="Permalink to this heading">#</a></h3>
 <p>A system is <strong>linear</strong> if it satisfies two properties:</p>
 <ul class="simple">
 <li><p><strong>Scaling:</strong> Scaling the input scales the output</p></li>
@@ -555,10 +510,9 @@ a\delta(k) \longrightarrow a h(k).
 \]</div>
 <p>This proportional response is essential for constructing the output corresponding to more complicated inputs.</p>
 <figure class="align-center" id="fig-scaled-impulse-response">
-<a class="reference internal image-reference" href="_images/ScaledImpulseResponse.png"><img alt="_images/ScaledImpulseResponse.png" src="_images/ScaledImpulseResponse.png" style="width: 520px;" />
-</a>
+<a class="reference internal image-reference" href="_images/ScaledImpulseResponse.png"><img alt="_images/ScaledImpulseResponse.png" src="_images/ScaledImpulseResponse.png" style="width: 520px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 7 </span><span class="caption-text">Illustration demonstrating scaling: input <span class="math notranslate nohighlight">\(a\delta(k)\)</span> produces output <span class="math notranslate nohighlight">\(ah(k)\)</span>.</span><a class="headerlink" href="#fig-scaled-impulse-response" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 7 </span><span class="caption-text">Illustration demonstrating scaling: input <span class="math notranslate nohighlight">\(a\delta(k)\)</span> produces output <span class="math notranslate nohighlight">\(ah(k)\)</span>.</span><a class="headerlink" href="#fig-scaled-impulse-response" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p><a class="reference internal" href="#fig-scaled-impulse-response"><span class="std std-numref">Fig. 7</span></a> illustrates linearity through scaling. Increasing the amplitude of the impulse increases the amplitude of the response by the same factor, reinforcing the proportional nature of linear systems.</p>
@@ -566,12 +520,11 @@ a\delta(k) \longrightarrow a h(k).
 </section>
 <hr class="docutils" />
 <section id="decomposition-of-discrete-time-signals">
-<h2>3. Decomposition of Discrete-Time Signals<a class="headerlink" href="#decomposition-of-discrete-time-signals" title="Link to this heading">#</a></h2>
+<h2>3. Decomposition of Discrete-Time Signals<a class="headerlink" href="#decomposition-of-discrete-time-signals" title="Permalink to this heading">#</a></h2>
 <figure class="align-center" id="fig-impulse-decomposition">
-<a class="reference internal image-reference" href="_images/ImpulseDecomposition.png"><img alt="_images/ImpulseDecomposition.png" src="_images/ImpulseDecomposition.png" style="width: 640px;" />
-</a>
+<a class="reference internal image-reference" href="_images/ImpulseDecomposition.png"><img alt="_images/ImpulseDecomposition.png" src="_images/ImpulseDecomposition.png" style="width: 640px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 8 </span><span class="caption-text">Example discrete-time signal decomposed into scaled and shifted impulse signals.</span><a class="headerlink" href="#fig-impulse-decomposition" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 8 </span><span class="caption-text">Example discrete-time signal decomposed into scaled and shifted impulse signals.</span><a class="headerlink" href="#fig-impulse-decomposition" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p><a class="reference internal" href="#fig-impulse-decomposition"><span class="std std-numref">Fig. 8</span></a> shows how an arbitrary discrete-time signal can be expressed as a sum of weighted and shifted impulses. Each impulse corresponds to one sample of the signal, making the decomposition visually concrete.</p>
@@ -584,10 +537,9 @@ x(k) = \sum_{n=-\infty}^{\infty} x(n) \delta(k-n).
 <p>Although this expression may initially appear more complicated than the original signal, it has a clear interpretaiton. Each impulse <span class="math notranslate nohighlight">\(\delta(k-n)\)</span> isolates the signal value at time index <span class="math notranslate nohighlight">\(n\)</span>, and the coefficient <span class="math notranslate nohighlight">\(x(n)\)</span> specifies the strength of that impulse.</p>
 <p>In this sense, the impulse acts as a <strong>sampling operator</strong>, extracting individual samples of the signal and placing them at the correct time locations.</p>
 <figure class="align-center" id="fig-basis-vectors">
-<a class="reference internal image-reference" href="_images/BasisVectors.png"><img alt="_images/BasisVectors.png" src="_images/BasisVectors.png" style="width: 160px;" />
-</a>
+<a class="reference internal image-reference" href="_images/BasisVectors.png"><img alt="_images/BasisVectors.png" src="_images/BasisVectors.png" style="width: 160px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 9 </span><span class="caption-text">Basis vectors</span><a class="headerlink" href="#fig-basis-vectors" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 9 </span><span class="caption-text">Basis vectors</span><a class="headerlink" href="#fig-basis-vectors" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p>This idea is closely related to expressing a vector as a linear combination of basis vectors. For example, consider a vector <span class="math notranslate nohighlight">\(\begin{bmatrix} 3 &amp; 2 \end{bmatrix}^\top\)</span> as illustrusted in <a class="reference internal" href="#fig-basis-vectors"><span class="std std-numref">Fig. 9</span></a>. This vector can be decomposed as</p>
@@ -602,12 +554,11 @@ x(k) = \sum_{n=-\infty}^{\infty} x(n) \delta(k-n).
 </section>
 <hr class="docutils" />
 <section id="discrete-time-convolution">
-<h2>4. Discrete-Time Convolution<a class="headerlink" href="#discrete-time-convolution" title="Link to this heading">#</a></h2>
+<h2>4. Discrete-Time Convolution<a class="headerlink" href="#discrete-time-convolution" title="Permalink to this heading">#</a></h2>
 <figure class="align-center" id="fig-discrete-convolution">
-<a class="reference internal image-reference" href="_images/DiscreteConvolution.png"><img alt="_images/DiscreteConvolution.png" src="_images/DiscreteConvolution.png" style="width: 680px;" />
-</a>
+<a class="reference internal image-reference" href="_images/DiscreteConvolution.png"><img alt="_images/DiscreteConvolution.png" src="_images/DiscreteConvolution.png" style="width: 680px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 10 </span><span class="caption-text">Convolution is visualized as a superposition of weighted and shifted impulse responses.</span><a class="headerlink" href="#fig-discrete-convolution" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 10 </span><span class="caption-text">Convolution is visualized as a superposition of weighted and shifted impulse responses.</span><a class="headerlink" href="#fig-discrete-convolution" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p><a class="reference internal" href="#fig-discrete-convolution"><span class="std std-numref">Fig. 10</span></a> illustrates the key idea behind <strong>discrete time convolution</strong>: the output of an LTI system is formed by adding together many delayed and scaled copies of the system’s impulse response. To see how this works in detail, consider the discrete-time input signal <span class="math notranslate nohighlight">\(x(k)\)</span> shown in <a class="reference internal" href="#fig-discrete-convolution"><span class="std std-numref">Fig. 10</span></a>. As discussed in the previous section, any discrete-time signal can be expressed as a sum of <strong>weighted and shifted unit impulses</strong>. For this particular signal, we may write</p>
@@ -623,7 +574,7 @@ x(k) = x(0)\delta(k) + x(1)\delta(k-1) + x(2)\delta(k-2).
 <p>Writing the signal in this form is useful because it makes the role of each impulse explicit: every term in the sum corresponds to one sample of the input signal.</p>
 <hr class="docutils" />
 <section id="response-of-an-lti-system-to-the-decomposed-input">
-<h3>Response of an LTI System to the Decomposed Input<a class="headerlink" href="#response-of-an-lti-system-to-the-decomposed-input" title="Link to this heading">#</a></h3>
+<h3>Response of an LTI System to the Decomposed Input<a class="headerlink" href="#response-of-an-lti-system-to-the-decomposed-input" title="Permalink to this heading">#</a></h3>
 <p>Once the input signal has been decomposed into impulses, computing the system output becomes straightforward. By definition, the response of an LTI system to a unit impulse is the impulse response <span class="math notranslate nohighlight">\(h(k)\)</span>. Due to <strong>time invariance</strong>, a shifted impulse produces a shifted impulse response:</p>
 <div class="math notranslate nohighlight">
 \[
@@ -653,7 +604,7 @@ y(k) = \sum_{n=0}^{2} x(n)h(k-n).
 </section>
 <hr class="docutils" />
 <section id="general-convolution-sum">
-<h3>General Convolution Sum<a class="headerlink" href="#general-convolution-sum" title="Link to this heading">#</a></h3>
+<h3>General Convolution Sum<a class="headerlink" href="#general-convolution-sum" title="Permalink to this heading">#</a></h3>
 <p>The same reasoning applies to <strong>any</strong> discrete-time input signal, not just this finite-length example. Since any signal can be expressed as a sum of weighted impulses over all time indices, the output of an LTI system is given by</p>
 <div class="math notranslate nohighlight">
 \[
@@ -668,7 +619,7 @@ y(k) = (x * h)(k).
 </section>
 <hr class="docutils" />
 <section id="interpretation">
-<h3>Interpretation<a class="headerlink" href="#interpretation" title="Link to this heading">#</a></h3>
+<h3>Interpretation<a class="headerlink" href="#interpretation" title="Permalink to this heading">#</a></h3>
 <p>Discrete-time convolution can be interpreted as a <strong>superposition process</strong>. Each sample of the input signal generates a shifted and scaled copy of the impulse response, and the output at any time <span class="math notranslate nohighlight">\(k\)</span> is the sum of all these contributions. In other words, the impulse response acts as a template that is repeatedly shifted, weighted, and added according to the input signal.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
@@ -676,7 +627,7 @@ y(k) = (x * h)(k).
 </div>
 </section>
 <section id="real-life-analogy-echoes-and-convolution">
-<h3>Real-Life Analogy: Echoes and Convolution<a class="headerlink" href="#real-life-analogy-echoes-and-convolution" title="Link to this heading">#</a></h3>
+<h3>Real-Life Analogy: Echoes and Convolution<a class="headerlink" href="#real-life-analogy-echoes-and-convolution" title="Permalink to this heading">#</a></h3>
 <p>A helpful real-life analogy for discrete-time convolution is <strong>sound echo in a large room or a canyon</strong>. Imagine clapping your hands once. The sound you hear afterward—multiple delayed and gradually fading echoes—is analogous to the impulse response <span class="math notranslate nohighlight">\(h(k)\)</span> of the environment. A single clap acts like an impulse input, and the sequence of echoes reveals how the environment responds over time.</p>
 <p>Now imagine clapping several times with different strengths and at different moments. Each clap produces its own set of echoes, delayed in time and scaled in amplitude according to how loud the clap was. What you actually hear is the <strong>sum of all these echoes overlapping in time</strong>. In this analogy, the claps correspond to the input signal <span class="math notranslate nohighlight">\(x(k)\)</span>, the echoes correspond to shifted versions of the impulse response <span class="math notranslate nohighlight">\(h(k-n)\)</span>, and the overall sound you hear corresponds to the output signal <span class="math notranslate nohighlight">\(y(k)\)</span>.</p>
 <p>This analogy highlights the key idea behind convolution: <strong>each input sample excites the system, producing a delayed and scaled response, and the final output is the sum of all such responses</strong>. Convolution is therefore not an abstract mathematical operation, but a natural way to describe how real systems accumulate the effects of past inputs over time.</p>
@@ -684,12 +635,11 @@ y(k) = (x * h)(k).
 </section>
 <hr class="docutils" />
 <section id="continuous-time-impulse-response">
-<h2>5. Continuous-Time Impulse Response<a class="headerlink" href="#continuous-time-impulse-response" title="Link to this heading">#</a></h2>
+<h2>5. Continuous-Time Impulse Response<a class="headerlink" href="#continuous-time-impulse-response" title="Permalink to this heading">#</a></h2>
 <figure class="align-center" id="fig-cont-lti-system">
-<a class="reference internal image-reference" href="_images/LTI_System_CT.png"><img alt="_images/LTI_System_CT.png" src="_images/LTI_System_CT.png" style="width: 520px;" />
-</a>
+<a class="reference internal image-reference" href="_images/LTI_System_CT.png"><img alt="_images/LTI_System_CT.png" src="_images/LTI_System_CT.png" style="width: 520px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 11 </span><span class="caption-text">Continuous-time LTI system responding to a Dirac delta input <span class="math notranslate nohighlight">\(\delta(t)\)</span> with impulse response <span class="math notranslate nohighlight">\(h(t)\)</span></span><a class="headerlink" href="#fig-cont-lti-system" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 11 </span><span class="caption-text">Continuous-time LTI system responding to a Dirac delta input <span class="math notranslate nohighlight">\(\delta(t)\)</span> with impulse response <span class="math notranslate nohighlight">\(h(t)\)</span></span><a class="headerlink" href="#fig-cont-lti-system" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p><a class="reference internal" href="#fig-cont-lti-system"><span class="std std-numref">Fig. 11</span></a> introduces the impulse response for continuous-time systems. The diagram closely mirrors the discrete-time case, emphasizing that the impulse response <span class="math notranslate nohighlight">\(h(t)\)</span> is defined as the system output when the input is the Dirac delta function <span class="math notranslate nohighlight">\(\delta(t)\)</span>.</p>
@@ -697,7 +647,7 @@ y(k) = (x * h)(k).
 <p>As before, the impulse response serves as a complete characterization of the system. Once <span class="math notranslate nohighlight">\(h(t)\)</span> is known, the system’s response to <em>any</em> continuous-time input can be computed using convolution.</p>
 <hr class="docutils" />
 <section id="the-dirac-delta-function">
-<h3>5.1 The Dirac Delta Function<a class="headerlink" href="#the-dirac-delta-function" title="Link to this heading">#</a></h3>
+<h3>5.1 The Dirac Delta Function<a class="headerlink" href="#the-dirac-delta-function" title="Permalink to this heading">#</a></h3>
 <p>The <strong>Dirac delta function</strong> <span class="math notranslate nohighlight">\(\delta(t)\)</span>  is defined by the property</p>
 <div class="math notranslate nohighlight">
 \[
@@ -714,7 +664,7 @@ y(k) = (x * h)(k).
 </section>
 <hr class="docutils" />
 <section id="decomposition-of-continuous-time-signals">
-<h3>5.2 Decomposition of Continuous-Time Signals<a class="headerlink" href="#decomposition-of-continuous-time-signals" title="Link to this heading">#</a></h3>
+<h3>5.2 Decomposition of Continuous-Time Signals<a class="headerlink" href="#decomposition-of-continuous-time-signals" title="Permalink to this heading">#</a></h3>
 <p>Any continuous-time signal <span class="math notranslate nohighlight">\(x(t)\)</span> can be expressed as</p>
 <div class="math notranslate nohighlight">
 \[
@@ -723,10 +673,9 @@ x(t) = \int_{-\infty}^{\infty} x(\tau)\delta(t-\tau)d\tau.
 <p>This expression is the continuous-time counterpart of impulse decompositon in discrete time. Each shifted (or delayed) impulse <span class="math notranslate nohighlight">\(\delta(t-\tau)\)</span> isolates the value of the signal at time <span class="math notranslate nohighlight">\(\tau\)</span>, while the coefficient <span class="math notranslate nohighlight">\(x(\tau)\)</span> determines the strength of that impulse.</p>
 <p>Conceptually, this representation says that continuous-time signal can be constructed by stacking together infinitely many infinitesimal impulses. Each impulse contributes independently to the system output, and the total signal is formed by integrating over all such contributions.</p>
 <figure class="align-center" id="fig-impulse-decomposition-ct">
-<a class="reference internal image-reference" href="_images/ImpulseDecompositionCT.png"><img alt="_images/ImpulseDecompositionCT.png" src="_images/ImpulseDecompositionCT.png" style="width: 680px;" />
-</a>
+<a class="reference internal image-reference" href="_images/ImpulseDecompositionCT.png"><img alt="_images/ImpulseDecompositionCT.png" src="_images/ImpulseDecompositionCT.png" style="width: 680px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 12 </span><span class="caption-text">Continuous-time signal represented as a superposition of shifted impulses.</span><a class="headerlink" href="#fig-impulse-decomposition-ct" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 12 </span><span class="caption-text">Continuous-time signal represented as a superposition of shifted impulses.</span><a class="headerlink" href="#fig-impulse-decomposition-ct" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p><a class="reference internal" href="#fig-impulse-decomposition-ct"><span class="std std-numref">Fig. 12</span></a> illustrates a powerful way to think about continuous time signals as an infinite collection of impulses, each occurring at a different time and weighted by the signal’s value at that time.</p>
@@ -734,7 +683,7 @@ x(t) = \int_{-\infty}^{\infty} x(\tau)\delta(t-\tau)d\tau.
 </section>
 <hr class="docutils" />
 <section id="continuous-time-convolution">
-<h2>6. Continuous-Time Convolution<a class="headerlink" href="#continuous-time-convolution" title="Link to this heading">#</a></h2>
+<h2>6. Continuous-Time Convolution<a class="headerlink" href="#continuous-time-convolution" title="Permalink to this heading">#</a></h2>
 <p>Using impulse decomposition together with linearity and time invariance, the output of a continuous-time LTI system is given by</p>
 <div class="math notranslate nohighlight">
 \[
@@ -747,10 +696,9 @@ y(t) = \int_{-\infty}^{\infty} x(\tau) h(t-\tau) d\tau.
 y(t) = (x * h)(t).
 \]</div>
 <figure class="align-center" id="fig-continuous-convolution">
-<a class="reference internal image-reference" href="_images/ContinuousConvolution.png"><img alt="_images/ContinuousConvolution.png" src="_images/ContinuousConvolution.png" style="width: 580px;" />
-</a>
+<a class="reference internal image-reference" href="_images/ContinuousConvolution.png"><img alt="_images/ContinuousConvolution.png" src="_images/ContinuousConvolution.png" style="width: 580px;" /></a>
 <figcaption>
-<p><span class="caption-number">Fig. 13 </span><span class="caption-text">Graphical depiction of convolution as integration of shifted impulse responses weighted by the input signal.</span><a class="headerlink" href="#fig-continuous-convolution" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13 </span><span class="caption-text">Graphical depiction of convolution as integration of shifted impulse responses weighted by the input signal.</span><a class="headerlink" href="#fig-continuous-convolution" title="Permalink to this image">#</a></p>
 </figcaption>
 </figure>
 <p><a class="reference internal" href="#fig-continuous-convolution"><span class="std std-numref">Fig. 13</span></a> connects the convolution integral to physical intuition. It shows that the output at time <span class="math notranslate nohighlight">\(t\)</span> is obtained by integrating shifted copies of the impulse response, each weighted by the input signal.</p>
@@ -761,7 +709,7 @@ y(t) = (x * h)(t).
 </section>
 <hr class="docutils" />
 <section id="discrete-time-vs-continuous-time">
-<h2>7. Discrete-Time vs. Continuous-Time<a class="headerlink" href="#discrete-time-vs-continuous-time" title="Link to this heading">#</a></h2>
+<h2>7. Discrete-Time vs. Continuous-Time<a class="headerlink" href="#discrete-time-vs-continuous-time" title="Permalink to this heading">#</a></h2>
 <p>Although discrete-time and continuous-time systems use different mathematical tools, their underlying concepts are identical. In both cases, signals are decomposed into impulses, system behavior is captured by an impulse response, and outputs are computed by superposition.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -793,7 +741,7 @@ y(t) = (x * h)(t).
 </section>
 <hr class="docutils" />
 <section id="key-takeaways">
-<h2>8. Key Takeaways<a class="headerlink" href="#key-takeaways" title="Link to this heading">#</a></h2>
+<h2>8. Key Takeaways<a class="headerlink" href="#key-takeaways" title="Permalink to this heading">#</a></h2>
 <ul class="simple">
 <li><p>The impulse response completely characterizes an LTI system in both discrete and continuous time.</p></li>
 <li><p>Any signal can be decomposed into a superpostion of weighted, shifted impulses.</p></li>
@@ -849,17 +797,15 @@ y(t) = (x * h)(t).
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-impulse-response-is-fundamental">1. Why the Impulse Response Is Fundamental</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discrete-time-impulse-response">2. Discrete-Time Impulse Response</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-unit-impulse-kronecker-delta">2.1 The Unit Impulse (Kronecker Delta)</a></li>
@@ -931,8 +877,8 @@ By Stan Baek
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
 
   <footer class="bd-footer">
   </footer>
